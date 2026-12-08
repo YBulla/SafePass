@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#050914">
+
+    <title>SafePass | Segurança Digital</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <header class="cabecalho">
+            <div class="logo">◆ SafePass</div>
+            <p>PROTEÇÃO DIGITAL INTELIGENTE</p>
+        </header>
+
+        <section class="gerador">
+
+            <div class="titulo">
+                <span class="etiqueta">GERADOR SEGURO</span>
+                <h1>Crie sua senha</h1>
+                <p>Gere senhas fortes e personalize sua proteção.</p>
+            </div>
+
+            <div class="campo-senha">
+                <span id="senha">Sua senha aparecerá aqui</span>
+
+                <div class="acoes-senha">
+                    <button id="mostrar" type="button">MOSTRAR</button>
+                    <button id="copiar" type="button">COPIAR</button>
+                </div>
+            </div>
+
+            <div class="forca-senha">
+                <div class="forca-topo">
+                    <span>Força da senha</span>
+                    <strong id="nivelForca">AGUARDANDO</strong>
+                </div>
+
+                <div class="barra-forca">
+                    <div id="progressoForca"></div>
+                </div>
+            </div>
+
+            <div class="configuracoes">
+
+                <h2>Personalização</h2>
+
+                <div class="tamanho-topo">
+                    <label for="tamanho">Comprimento da senha</label>
+                    <strong id="valorTamanho">16</strong>
+                </div>
+
+                <input
+                    type="range"
+                    id="tamanho"
+                    min="4"
+                    max="64"
+                    value="16"
+                >
+
+                <div class="opcoes">
+
+                    <label class="opcao">
+                        <input type="checkbox" id="maiusculas" checked>
+                        <span>Letras maiúsculas</span>
+                    </label>
+
+                    <label class="opcao">
+                        <input type="checkbox" id="minusculas" checked>
+                        <span>Letras minúsculas</span>
+                    </label>
+
+                    <label class="opcao">
+                        <input type="checkbox" id="numeros" checked>
+                        <span>Números</span>
+                    </label>
+
+                    <label class="opcao">
+                        <input type="checkbox" id="simbolos" checked>
+                        <span>Símbolos</span>
+                    </label>
+
+                </div>
+            </div>
+
+            <button id="gerar" class="botao-gerar" type="button">
+                <span>◆</span> GERAR NOVA SENHA
+            </button>
+
+        </section>
+
+        <section class="historico">
+
+            <div class="historico-topo">
+                <h2>Histórico recente</h2>
+
+                <button id="limparHistorico" type="button">
+                    LIMPAR
+                </button>
+            </div>
+
+            <div id="listaHistorico">
+                <p>Nenhuma senha gerada ainda.</p>
+            </div>
+
+        </section>
+
+        <footer>
+            <span>◆ SAFEPASS</span>
+            <p>Sua segurança começa com uma senha forte.</p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

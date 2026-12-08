@@ -1,0 +1,300 @@
+
+/* =================================
+   SAFEPASS - ESTILO VISUAL
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at top, #102849 0%, #050914 48%);
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 15px;
+}
+
+.container {
+    width: 100%;
+    max-width: 440px;
+    background: #0b1423;
+    border: 1px solid #153b5c;
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 0 35px #007bff20;
+}
+
+/* CABEÇALHO */
+
+.cabecalho {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.logo {
+    font-size: 32px;
+    font-weight: bold;
+    color: #38bdf8;
+    text-shadow: 0 0 15px #38bdf8;
+    margin-bottom: 9px;
+}
+
+.cabecalho p {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #7895b5;
+}
+
+/* TÍTULO */
+
+.titulo {
+    margin-bottom: 25px;
+}
+
+.etiqueta {
+    color: #38bdf8;
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.titulo h1 {
+    font-size: 27px;
+    margin: 12px 0 8px;
+}
+
+.titulo p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #8da6c5;
+}
+
+/* CAMPO DA SENHA */
+
+.campo-senha {
+    background: #101e32;
+    border: 1px solid #1766a5;
+    border-radius: 11px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-bottom: 22px;
+    overflow-wrap: anywhere;
+}
+
+#senha {
+    color: #38bdf8;
+    font-size: 17px;
+    text-align: center;
+    min-height: 22px;
+    transition: filter 0.2s;
+}
+
+.acoes-senha {
+    display: flex;
+    gap: 10px;
+}
+
+.acoes-senha button {
+    flex: 1;
+    background: transparent;
+    border: 1px solid #1766a5;
+    border-radius: 7px;
+    color: #38bdf8;
+    padding: 10px;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* FORÇA */
+
+.forca-senha {
+    margin: 20px 0 30px;
+}
+
+.forca-topo {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-bottom: 10px;
+    color: #8da6c5;
+}
+
+#nivelForca {
+    color: #38bdf8;
+}
+
+.barra-forca {
+    width: 100%;
+    height: 7px;
+    background: #1b2b40;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#progressoForca {
+    width: 0%;
+    height: 100%;
+    background: #38bdf8;
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+/* PERSONALIZAÇÃO */
+
+.configuracoes h2 {
+    font-size: 17px;
+    margin-bottom: 20px;
+}
+
+.tamanho-topo {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #8da6c5;
+    margin-bottom: 12px;
+}
+
+#valorTamanho {
+    color: #38bdf8;
+    font-weight: bold;
+}
+
+#tamanho {
+    width: 100%;
+    accent-color: #38bdf8;
+    margin-bottom: 25px;
+}
+
+.opcoes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 10px;
+    margin-bottom: 28px;
+}
+
+.opcao {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 12px;
+    color: #c3d5e8;
+    cursor: pointer;
+}
+
+.opcao input {
+    width: 16px;
+    height: 16px;
+    accent-color: #38bdf8;
+}
+
+/* BOTÃO PRINCIPAL */
+
+.botao-gerar {
+    width: 100%;
+    padding: 17px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(90deg, #087dcc, #159df5);
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 13px;
+    letter-spacing: 1px;
+    box-shadow: 0 0 18px #087dcc45;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.botao-gerar:hover {
+    box-shadow: 0 0 25px #159df5;
+}
+
+.botao-gerar:active {
+    transform: scale(0.98);
+}
+
+/* HISTÓRICO */
+
+.historico {
+    margin-top: 32px;
+}
+
+.historico-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.historico-topo h2 {
+    font-size: 16px;
+}
+
+#limparHistorico {
+    background: transparent;
+    color: #38bdf8;
+    border: 1px solid #1766a5;
+    border-radius: 6px;
+    padding: 8px 11px;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.item-historico {
+    background: #101e32;
+    border: 1px solid #173653;
+    border-radius: 8px;
+    padding: 13px;
+    margin-bottom: 10px;
+    color: #38bdf8;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+#listaHistorico p {
+    color: #7895b5;
+    font-size: 12px;
+}
+
+/* RODAPÉ */
+
+footer {
+    text-align: center;
+    margin-top: 35px;
+    padding-top: 20px;
+    border-top: 1px solid #173653;
+}
+
+footer span {
+    color: #38bdf8;
+    font-weight: bold;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+footer p {
+    color: #607c9b;
+    font-size: 10px;
+    margin-top: 8px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 360px) {
+    .container {
+        padding: 20px;
+    }
+
+    .opcoes {
+        grid-template-columns: 1fr;
+    }
+}
