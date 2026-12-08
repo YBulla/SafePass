@@ -1,6 +1,7 @@
 
 const API_URL = "https://safepass-1-6uau.onrender.com";
 
+// Elementos da interface
 const campoSenha = document.getElementById("senha");
 const botaoGerar = document.getElementById("gerar");
 const botaoMostrar = document.getElementById("mostrar");
@@ -20,13 +21,18 @@ const progressoForca = document.getElementById("progressoForca");
 const listaHistorico = document.getElementById("listaHistorico");
 const botaoLimparHistorico = document.getElementById("limparHistorico");
 
-let senhaVisivel = false;
+// Controle da senha
+let senhaAtual = "";
+let senhaVisivel = true;
 
+// Atualizar tamanho selecionado
 tamanho.addEventListener("input", () => {
     valorTamanho.textContent = tamanho.value;
 });
 
+// Gerar senha utilizando Python no Render
 async function gerarSenha() {
+
     const configuracoes = {
         tamanho: Number(tamanho.value),
         maiusculas: maiusculas.checked,
@@ -44,6 +50,7 @@ async function gerarSenha() {
     botaoGerar.textContent = "Gerando...";
 
     try {
+
         const resposta = await fetch(API_URL + "/gerar", {
             method: "POST",
             headers: {
@@ -58,26 +65,79 @@ async function gerarSenha() {
             throw new Error(dados.erro || "Erro ao gerar senha.");
         }
 
-        campoSenha.value = dados.senha;
+        // Guardar senha
+        senhaAtual = dados.senha;
         senhaVisivel = true;
-        campoSenha.type = "text";
 
-        atualizarForca(dados.senha);
-        adicionarHistorico(dados.senha);
+        // Exibir senha no local correto
+        campoSenha.textContent = senhaAtual;
+
+        // Atualizar força
+        atualizarForca(senhaAtual);
+
+        // Adicionar ao histórico
+        adicionarHistorico(senhaAtual);
 
     } catch (erro) {
+
         console.error("Erro SafePass:", erro);
+
         alert(
             "Não foi possível gerar a senha.\n\n" +
             "Detalhes: " + erro.message
         );
+
     } finally {
+
         botaoGerar.disabled = false;
         botaoGerar.textContent = "Gerar senha";
+
     }
 }
 
+// Mostrar ou ocultar senha
+botaoMostrar.addEventListener("click", () => {
+
+    if (!senhaAtual) {
+        alert("Gere uma senha primeiro.");
+        return;
+    }
+
+    senhaVisivel = !senhaVisivel;
+
+    campoSenha.textContent = senhaVisivel
+        ? senhaAtual
+        : "•".repeat(senhaAtual.length);
+
+});
+
+// Copiar senha
+botaoCopiar.addEventListener("click", async () => {
+
+    if (!senhaAtual) {
+        alert("Gere uma senha primeiro.");
+        return;
+    }
+
+    try {
+
+        await navigator.clipboard.writeText(senhaAtual);
+
+        alert("Senha copiada com sucesso!");
+
+    } catch (erro) {
+
+        console.error("Erro ao copiar:", erro);
+
+        alert("Não foi possível copiar a senha.");
+
+    }
+
+});
+
+// Calcular força da senha
 function atualizarForca(senha) {
+
     let pontos = 0;
 
     if (senha.length >= 12) pontos++;
@@ -87,52 +147,55 @@ function atualizarForca(senha) {
     if (/[^A-Za-z0-9]/.test(senha)) pontos++;
 
     if (pontos <= 2) {
+
         nivelForca.textContent = "Fraca";
         progressoForca.style.width = "25%";
+
     } else if (pontos <= 3) {
+
         nivelForca.textContent = "Média";
         progressoForca.style.width = "50%";
+
     } else if (pontos === 4) {
+
         nivelForca.textContent = "Forte";
         progressoForca.style.width = "75%";
+
     } else {
+
         nivelForca.textContent = "Muito forte";
         progressoForca.style.width = "100%";
+
     }
+
 }
 
+// Adicionar senha ao histórico
 function adicionarHistorico(senha) {
+
     const item = document.createElement("li");
+
     item.textContent = senha;
 
     listaHistorico.prepend(item);
 
+    // Limitar histórico a 10 senhas
     while (listaHistorico.children.length > 10) {
-        listaHistorico.removeChild(listaHistorico.lastChild);
+
+        listaHistorico.removeChild(
+            listaHistorico.lastChild
+        );
+
     }
+
 }
 
-botaoMostrar.addEventListener("click", () => {
-    senhaVisivel = !senhaVisivel;
-    campoSenha.type = senhaVisivel ? "text" : "password";
-});
-
-botaoCopiar.addEventListener("click", async () => {
-    if (!campoSenha.value) {
-        alert("Gere uma senha primeiro.");
-        return;
-    }
-
-    try {
-        await navigator.clipboard.writeText(campoSenha.value);
-        alert("Senha copiada!");
-    } catch (erro) {
-        alert("Não foi possível copiar a senha.");
-    }
-});
-
+// Limpar histórico
 botaoLimparHistorico.addEventListener("click", () => {
+
     listaHistorico.innerHTML = "";
+
 });
 
+// Evento do botão gerar
 botaoGerar.addEventListener("click", gerarSenha);
